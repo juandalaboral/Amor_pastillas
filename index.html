@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Amor, No Olvides Tus Pastillas ❤️</title>
+    <style>
+        :root {
+            --pink-primary: #ff85a1;
+            --pink-dark: #d81b60;
+            --pink-soft: #fbb1bd;
+            --white: #c948ad;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #ffe5ec;
+            overflow-x: hidden;
+            color: #4a4a4a;
+        }
+
+        /* --- Fondo de Corazones --- */
+        .heart {
+            position: fixed;
+            color: var(--pink-primary);
+            font-size: 20px;
+            user-select: none;
+            z-index: -1;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- Contenedor Principal --- */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(223, 86, 200, 0.9);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        h1 { text-align: center; color: var(--pink-dark); margin-bottom: 5px; }
+        h2 { text-align: center; color: var(--pink-primary); font-size: 1.1rem; margin-bottom: 25px; }
+
+        /* --- Sección de Frases --- */
+        .phrase-container {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 15px;
+            border: 2px dashed var(--pink-soft);
+            border-radius: 15px;
+            background: #fffafa;
+        }
+
+        #love-phrase {
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--pink-dark);
+            min-height: 1.5em;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .btn-love {
+            background-color: var(--pink-dark);
+            color: rgb(255, 255, 255);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: transform 0.2s, background 0.3s;
+            box-shadow: 0 4px 10px rgba(216, 27, 96, 0.3);
+        }
+
+        .btn-love:hover { transform: scale(1.05); background-color: #ad1457; }
+        .btn-love:active { transform: scale(0.95); }
+
+        /* --- Calendario --- */
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+        }
+
+        .day-header { text-align: center; font-weight: bold; color: var(--pink-dark); font-size: 0.9rem; }
+
+        .day-card {
+            background: #fff;
+            border: 1.5px solid var(--pink-soft);
+            border-radius: 10px;
+            padding: 8px;
+            min-height: 70px;
+        }
+
+        .date-number { font-weight: bold; font-size: 0.9rem; margin-bottom: 5px; display: block; }
+
+        .checkbox-group { display: flex; flex-direction: column; gap: 4px; }
+
+        .check-item { display: flex; align-items: center; font-size: 0.75rem; cursor: pointer; }
+
+        .check-item input { margin-right: 4px; accent-color: var(--pink-dark); }
+
+        .today { background-color: #fff0f3; border: 2px solid #ff4d6d; box-shadow: 0 0 10px rgba(255, 77, 109, 0.2); }
+
+        @media (max-width: 650px) {
+            .calendar-grid { grid-template-columns: repeat(3, 1fr); }
+            .day-header { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="hearts-container"></div>
+
+    <div class="container">
+        <h1>Para mi niña hermosa ❤️</h1>
+        <h2 id="month-year"></h2>
+
+        <div class="phrase-container">
+            <span id="love-phrase">Presiona el botón para una sorpresa...</span><br>
+            <button class="btn-love" onclick="showNewPhrase()">✨ Un mensajito para ti ✨</button>
+        </div>
+
+        <div class="calendar-grid" id="calendar">
+            </div>
+    </div>
+
+    <script>
+        // --- Lógica de Corazones ---
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            heart.style.opacity = Math.random();
+            document.getElementById('hearts-container').appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createHeart, 400);
+
+        // --- Lógica de Frases ---
+        const phrases = [
+            "Eres la razón de mi sonrisa todos los días. 🥰",
+            "Tómate tus pastillas, quiero que estés siempre sana y fuerte. 💪❤️",
+            "¡Eres el amor de mi vida! Nunca lo olvides. 🌎",
+            "Mi amor multiversal. 🌎",
+            "Mi niña hermosa. ❤️",
+            "Vamos Ekipo. 💓",
+            "Te extraño con cada fibra de mi corazón. 💓",
+            "Dandole fuerte al codigo por el amor. 💓",
+            "Cada latido de mi corazón dice tu nombre. 💓",
+            "Eres mi persona favorita en todo el universo. ✨",
+            "Cuidarte es lo que más me importa. Te amo. 🌹",
+            "Un día más agradecido por tenerte a mi lado. 🥂",
+            "Eres más hermosa de lo que las palabras pueden explicar. 😍"
+        ];
+
+        function showNewPhrase() {
+            const phraseEl = document.getElementById('love-phrase');
+            const randomPhrase = phrases[Math.floor(Math.random() * phrases.length)];
+            phraseEl.style.opacity = 0; // Efecto de parpadeo
+            setTimeout(() => {
+                phraseEl.innerText = randomPhrase;
+                phraseEl.style.opacity = 1;
+            }, 200);
+        }
+
+        // --- Lógica del Calendario ---
+        const calendarEl = document.getElementById('calendar');
+        const monthYearEl = document.getElementById('month-year');
+        const now = new Date();
+        const month = now.getMonth();
+        const year = now.getFullYear();
+
+        const monthNames = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+        const dayNames = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+
+        monthYearEl.innerText = `${monthNames[month]} ${year}`;
+
+        dayNames.forEach(day => {
+            const div = document.createElement('div');
+            div.className = 'day-header';
+            div.innerText = day;
+            calendarEl.appendChild(div);
+        });
+
+        const firstDay = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+        for (let i = 0; i < firstDay; i++) {
+            calendarEl.appendChild(document.createElement('div'));
+        }
+
+        for (let i = 1; i <= daysInMonth; i++) {
+            const isToday = i === now.getDate();
+            const dayId = `day-${year}-${month}-${i}`;
+            const dayCard = document.createElement('div');
+            dayCard.className = `day-card ${isToday ? 'today' : ''}`;
+            
+            const savedAM = localStorage.getItem(`${dayId}-am`) === 'true';
+            const savedPM = localStorage.getItem(`${dayId}-pm`) === 'true';
+
+            dayCard.innerHTML = `
+                <span class="date-number">${i}</span>
+                <div class="checkbox-group">
+                    <label class="check-item"><input type="checkbox" onchange="saveState('${dayId}-am', this.checked)" ${savedAM ? 'checked' : ''}> AM ☀️</label>
+                    <label class="check-item"><input type="checkbox" onchange="saveState('${dayId}-pm', this.checked)" ${savedPM ? 'checked' : ''}> PM 🌙</label>
+                </div>
+            `;
+            calendarEl.appendChild(dayCard);
+        }
+
+        function saveState(id, value) {
+            localStorage.setItem(id, value);
+        }
+    </script>
+</body>
+</html>
